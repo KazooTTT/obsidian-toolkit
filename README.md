@@ -40,6 +40,18 @@ Tree 输出的特点：
 - 执行命令前**不会隐式保存**笔记（避免触发 sync / git / linter 副作用）
 - 当前没有 Markdown 笔记、或笔记没有任何标题时，弹中文 Notice 提示，**不动剪贴板**
 
+### Thino Linter 保护（Thino Linter Guard）
+
+已内置原独立插件 [thino-linter-guard](https://github.com/KazooTTT/thino-linter-guard) 的逻辑，用来防止 obsidian-linter 在保存时污染 Thino（obsidian-memos）的虚拟编辑器文件。
+
+- 打开 Thino（激活视图为 `thino_view`）时，让 linter 的文件忽略检查直接返回 true，跳过 lint。
+- 从 `thino_view` 触发保存时，临时把 `linter.isEnabled` 置为 false，保存结束后恢复。
+- 普通 Markdown 笔记的 lint 与保存行为完全不受影响。
+
+依赖 obsidian-linter；没装 linter 时补丁安静跳过，不产生任何副作用。Thino 未启用或当前不在 Thino 视图时同样没有影响。该补丁在 layout ready（所有插件加载完成）后安装，避免与 obsidian-linter 自身的加载时序冲突；补丁失败只会输出 `console.warn`，不影响大纲复制等其他功能。
+
+内置后不再需要单独启用 `thino-linter-guard` 插件，可以把它停用或从 vault 中移除。
+
 ## 安装
 
 ### 从源码构建并部署到 Vault
@@ -62,7 +74,7 @@ npm run deploy   # 构建并复制到 vault 的 .obsidian/plugins/obsidian-toolk
 ```bash
 npm run dev        # watch 模式
 npm run build      # 构建
-npm test           # Vitest 单测（大纲格式化是纯函数，不依赖 Obsidian）
+npm test           # Vitest 单测（大纲格式化、Thino 补丁都是纯函数/纯对象，不依赖 Obsidian）
 ```
 
 ### 发布
