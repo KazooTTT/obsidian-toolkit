@@ -1,4 +1,4 @@
-# PRD: Obsidian Toolkit Outline Copy Commands
+# PRD: Obsidian Toolkit Commands
 
 ## Problem Statement
 
@@ -96,3 +96,46 @@ The plugin uses Obsidian metadata cache headings rather than a custom Markdown p
 ## Further Notes
 
 The first version should bias toward a small, stable toolkit skeleton. The outline feature should establish the project shape for future commands: keep Obsidian lifecycle code thin, keep feature behavior in focused modules, and put test coverage around pure functions where behavior is easiest to specify.
+
+---
+
+# PRD: Copy Current Note Title and Body
+
+## Problem Statement
+
+The user wants a one-click way to copy the currently active Markdown note as a self-contained document: the note title plus the body. This is useful when pasting a whole note into chat, issues, or another editor without manually selecting the file name and stripping frontmatter.
+
+## Solution
+
+Register the command `复制当前笔记标题和正文 / Copy note title and body`. It copies `# <title>` plus the note body to the clipboard. The title is the file basename without `.md`. YAML frontmatter is stripped. If the body already starts with a matching H1, the title heading is not duplicated. The command does not force-save the note. When there is no active Markdown note, it shows a Chinese Notice and does not overwrite the clipboard.
+
+## User Stories
+
+1. As an Obsidian user, I want to copy the current note title and body in one command, so that I can paste a complete Markdown document elsewhere.
+2. As an Obsidian user, I want unsaved editor changes included, so that the clipboard matches what I am looking at.
+3. As an Obsidian user, I want frontmatter omitted from the copied text, so that pasted output starts with the note title and readable body.
+4. As an Obsidian user, I want an existing matching H1 left intact, so that the copied document does not repeat the title.
+5. As an Obsidian user, I want empty notes to copy as just the title heading, so that the result is still a valid Markdown document.
+6. As a plugin maintainer, I want title-and-body formatting implemented as a pure function, so that frontmatter stripping and heading de-duplication can be tested without Obsidian.
+
+## Implementation Decisions
+
+- Use `file.basename` as the copied title.
+- Prefer live `MarkdownView` editor content in source mode; fall back to `vault.read` in reading view.
+- Do not force-save before copying.
+- Strip only a leading YAML frontmatter block delimited by `---`.
+- Combine as `# <title>\n\n<body>`, or `# <title>` when the body is empty.
+- Preserve the body's internal formatting and line breaks, including CRLF.
+- Reuse the existing clipboard write and Chinese Notice patterns from the outline commands.
+
+## Testing Decisions
+
+- Test the pure formatter: frontmatter stripping, normal title plus body, empty body, matching H1, different H1 or H2, and CRLF line endings.
+- Do not unit test Obsidian command registration, clipboard writes, or Notice rendering.
+
+## Out of Scope
+
+- Copying selected text only.
+- Using frontmatter `title` instead of the file basename.
+- Converting wiki links or other Obsidian-specific syntax.
+- A settings page for custom copy templates.

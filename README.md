@@ -40,6 +40,23 @@ Tree 输出的特点：
 - 执行命令前**不会隐式保存**笔记（避免触发 sync / git / linter 副作用）
 - 当前没有 Markdown 笔记、或笔记没有任何标题时，弹中文 Notice 提示，**不动剪贴板**
 
+### 复制标题和正文（Copy Note Title and Body）
+
+把**当前激活的 Markdown 笔记**的标题和正文复制到剪贴板，方便整篇粘贴到聊天、Issue 或其他编辑器。
+
+| 命令 | 效果 |
+|------|------|
+| `复制当前笔记标题和正文 / Copy note title and body` | 输出 `# 标题` 加空行再加正文；正文为空时只输出标题 |
+
+行为约定：
+
+- 标题使用笔记文件名（不含 `.md`），与 Obsidian 标签页标题一致
+- 编辑模式下读取当前编辑器内容，因此未保存的修改也会被复制；阅读模式下回退为读取文件内容
+- 执行命令前**不会隐式保存**笔记
+- 去掉开头的 YAML frontmatter，以及 frontmatter 与正文之间的空行
+- 若正文已经以与标题相同的 `# 标题` 开头，不再重复插入标题
+- 当前没有 Markdown 笔记时，弹中文 Notice 提示，**不动剪贴板**
+
 ### Thino Linter 保护（Thino Linter Guard）
 
 已内置原独立插件 [thino-linter-guard](https://github.com/KazooTTT/thino-linter-guard) 的逻辑，用来防止 obsidian-linter 在保存时污染 Thino（obsidian-memos）的虚拟编辑器文件。
@@ -74,7 +91,7 @@ npm run deploy   # 构建并复制到 vault 的 .obsidian/plugins/obsidian-toolk
 ```bash
 npm run dev        # watch 模式
 npm run build      # 构建
-npm test           # Vitest 单测（大纲格式化、Thino 补丁都是纯函数/纯对象，不依赖 Obsidian）
+npm test           # Vitest 单测（大纲格式化、标题正文拼接、Thino 补丁都是纯函数/纯对象，不依赖 Obsidian）
 ```
 
 ### 发布
@@ -87,6 +104,6 @@ npm run release:patch   # 或 release:minor / release:major
 
 ## 设计要点
 
-- 大纲格式化逻辑是纯函数（`src/outline/format*.ts`），可以在不启动 Obsidian 的情况下测试
+- 大纲格式化、标题正文拼接逻辑是纯函数（`src/outline/format*.ts`、`src/copy-note/formatNoteTitleAndBody.ts`），可以在不启动 Obsidian 的情况下测试
 - Obsidian API 边界保持很薄，方便以后往这个插件里加新命令
 - 详细需求见 [PRD.md](PRD.md)
