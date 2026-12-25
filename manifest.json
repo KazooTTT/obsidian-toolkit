@@ -3,7 +3,7 @@
   "name": "Obsidian Toolkit",
   "version": "0.2.0",
   "minAppVersion": "1.5.0",
-  "description": "Personal Obsidian toolkit commands, starting with outline copy commands.",
+  "description": "Personal Obsidian toolkit commands, including outline copy and note title/body copy.",
   "author": "KazooTTT",
   "isDesktopOnly": false
 }
