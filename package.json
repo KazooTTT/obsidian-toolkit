@@ -1,6 +1,6 @@
 {
   "name": "obsidian-toolkit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Personal Obsidian toolkit plugin.",
   "main": "main.js",
   "scripts": {
@@ -8,10 +8,11 @@
     "dev": "node esbuild.config.mjs",
     "test": "vitest run",
     "deploy": "npm run build && node scripts/deploy.mjs",
-    "release": "bumpp package.json manifest.json --commit \"chore(release): v%s\" --tag \"%s\" --push",
-    "release:patch": "bumpp package.json manifest.json --release patch --commit \"chore(release): v%s\" --tag \"%s\" --push",
-    "release:minor": "bumpp package.json manifest.json --release minor --commit \"chore(release): v%s\" --tag \"%s\" --push",
-    "release:major": "bumpp package.json manifest.json --release major --commit \"chore(release): v%s\" --tag \"%s\" --push"
+    "version": "node scripts/sync-versions.mjs",
+    "release": "bumpp package.json package-lock.json manifest.json --all --git-check --commit \"chore(release): %s\" --tag \"%s\" --push",
+    "release:patch": "bumpp package.json package-lock.json manifest.json --release patch --all --git-check --commit \"chore(release): %s\" --tag \"%s\" --push",
+    "release:minor": "bumpp package.json package-lock.json manifest.json --release minor --all --git-check --commit \"chore(release): %s\" --tag \"%s\" --push",
+    "release:major": "bumpp package.json package-lock.json manifest.json --release major --all --git-check --commit \"chore(release): %s\" --tag \"%s\" --push"
   },
   "keywords": [
     "obsidian",

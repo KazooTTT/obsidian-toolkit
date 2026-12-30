@@ -100,7 +100,7 @@ npm test           # Vitest 单测（大纲格式化、标题正文拼接、Thin
 npm run release:patch   # 或 release:minor / release:major
 ```
 
-用 bumpp 同步升级 `package.json` 与 `manifest.json` 的版本号、打 tag 并推送。之后把 `manifest.json`、`main.js`、`styles.css` 上传到 GitHub Release，供 BRAT 安装。
+用 bumpp 同步升级 `package.json`、`package-lock.json`、`manifest.json` 与 `versions.json`（通过 `version` 脚本自动同步），创建不带 `v` 前缀的 SemVer tag（如 `0.3.0`）并推送后，`.github/workflows/release.yml` 会自动执行测试、生产构建、元数据与产物校验，并发布正式 GitHub Release（附带 `main.js`、`manifest.json`、`styles.css`），供 Obsidian / BRAT 安装。
 
 ## 设计要点
 
