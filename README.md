@@ -4,7 +4,7 @@ KazooTTT 的个人 Obsidian 命令合集插件。把各种零散的自用工作�
 
 - **插件 ID**：`obsidian-toolkit`
 - **仓库**：https://github.com/KazooTTT/obsidian-toolkit
-- **本地源码**：`/Users/kazoottt/personal/obsidian-toolkit/`
+- **最低版本**：Obsidian ≥ 1.5.0
 
 ## 功能
 
@@ -59,7 +59,7 @@ Tree 输出的特点：
 
 ### Thino Linter 保护（Thino Linter Guard）
 
-已内置原独立插件 [thino-linter-guard](https://github.com/KazooTTT/thino-linter-guard) 的逻辑，用来防止 obsidian-linter 在保存时污染 Thino（obsidian-memos）的虚拟编辑器文件。
+已内置原独立插件 `thino-linter-guard` 的逻辑，用来防止 obsidian-linter 在保存时污染 Thino（obsidian-memos）的虚拟编辑器文件。原独立仓库 `thino-linter-guard` 已归档。
 
 - 打开 Thino（激活视图为 `thino_view`）时，让 linter 的文件忽略检查直接返回 true，跳过 lint。
 - 从 `thino_view` 触发保存时，临时把 `linter.isEnabled` 置为 false，保存结束后恢复。
@@ -71,22 +71,32 @@ Tree 输出的特点：
 
 ## 安装
 
-### 从源码构建并部署到 Vault
-
-```bash
-npm install
-npm run deploy   # 构建并复制到 vault 的 .obsidian/plugins/obsidian-toolkit/
-```
-
-然后在 Obsidian「设置 → 第三方插件」中启用 **Obsidian Toolkit**。
-
-### BRAT
+### BRAT（推荐）
 
 1. 安装 [BRAT](https://github.com/TfTHacker/obsidian42-brat)
 2. 添加 Beta 插件：`KazooTTT/obsidian-toolkit`
 3. 在 Obsidian「设置 → 第三方插件」中启用 **Obsidian Toolkit**
 
-## 开发
+### 手动安装
+
+从 [Releases](https://github.com/KazooTTT/obsidian-toolkit/releases) 下载 `main.js`、`manifest.json`、`styles.css`，放入：
+
+```
+<Vault>/.obsidian/plugins/obsidian-toolkit/
+```
+
+然后在 Obsidian「设置 → 第三方插件」中启用 **Obsidian Toolkit**。
+
+### 从源码构建
+
+```bash
+npm install
+npm run build
+```
+
+也可以用 `npm run deploy`：先构建，再复制产物。构建完成后，把 `main.js`、`manifest.json`、`styles.css` 放到 `<Vault>/.obsidian/plugins/obsidian-toolkit/`，再启用插件。
+
+## 开发与发布
 
 ```bash
 npm run dev        # watch 模式
@@ -102,8 +112,12 @@ npm run release:patch   # 或 release:minor / release:major
 
 用 bumpp 同步升级 `package.json`、`package-lock.json`、`manifest.json` 与 `versions.json`（通过 `version` 脚本自动同步），创建不带 `v` 前缀的 SemVer tag（如 `0.3.0`）并推送后，`.github/workflows/release.yml` 会自动执行测试、生产构建、元数据与产物校验，并发布正式 GitHub Release（附带 `main.js`、`manifest.json`、`styles.css`），供 Obsidian / BRAT 安装。
 
-## 设计要点
+### 设计要点
 
 - 大纲格式化、标题正文拼接逻辑是纯函数（`src/outline/format*.ts`、`src/copy-note/formatNoteTitleAndBody.ts`），可以在不启动 Obsidian 的情况下测试
 - Obsidian API 边界保持很薄，方便以后往这个插件里加新命令
 - 详细需求见 [PRD.md](PRD.md)
+
+## 许可证
+
+MIT © 2026 KazooTTT
